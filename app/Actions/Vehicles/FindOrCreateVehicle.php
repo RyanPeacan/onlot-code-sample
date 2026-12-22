@@ -40,7 +40,6 @@ class FindOrCreateVehicle
         $vehicle = ($this->findVehicle)($dealership, $attributes['vin'] ?? null, $attributes['lot_id'] ?? null, $lock)
             ?? new Vehicle(['dealership_id' => $dealership->id]);
 
-        // Blank fields keep what we already know about a matched vehicle instead of wiping it.
         $vehicle->fill(array_filter($attributes, fn ($value) => $value !== null))->save();
 
         return $vehicle;

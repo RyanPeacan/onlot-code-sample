@@ -77,7 +77,6 @@ function cameraProblem(error: unknown): CameraProblem {
 }
 
 function hasLight(track: MediaStreamTrack): boolean {
-    // Not every browser has getCapabilities, and TypeScript's list lacks torch.
     const capabilities = track.getCapabilities?.() as
         | { torch?: boolean }
         | undefined;
@@ -235,7 +234,6 @@ function Scanner({
 
     function choosePhoto(event: ChangeEvent<HTMLInputElement>) {
         const file = event.target.files?.[0];
-        // Clear the input so choosing the same photo again still fires a change.
         event.target.value = '';
 
         if (file) {
@@ -270,7 +268,6 @@ function Scanner({
                     aria-hidden="true"
                     className="size-full object-cover"
                 />
-                {/* Fixed white and black, not theme tokens: the box sits on live video in both themes. */}
                 <div
                     ref={guide}
                     className={cn(

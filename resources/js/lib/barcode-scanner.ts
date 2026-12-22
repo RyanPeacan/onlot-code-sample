@@ -5,7 +5,6 @@ import type { ScannedCode } from '@/lib/scanned-code';
 type Area = { x: number; y: number; width: number; height: number };
 type Decode = (image: ImageData) => Promise<string[]>;
 
-// One decode only tolerates a few degrees of tilt, so each read works through these.
 const ANGLES = [0, 8, -8, 16, -16];
 
 const ATTEMPT_GAP_MS = 80;
@@ -87,7 +86,6 @@ async function importDecoder(
     try {
         await Promise.race([
             prepareZXingModule({
-                // The library fetches its wasm from a CDN unless told where it is.
                 overrides: { wasmBinary: wasm, locateFile },
                 fireImmediately: true,
             }),
